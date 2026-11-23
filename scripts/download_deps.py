@@ -4,6 +4,7 @@ import json
 import zipfile
 import shutil
 import pathlib
+import urllib.request
 
 # Use the directory containing this script as the root.
 ROOT_DIR = pathlib.Path(__file__).parent.parent.resolve()
