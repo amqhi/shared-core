@@ -71,11 +71,7 @@ shared_java_binding_include_dirs = include_directories(
   'bindings/java',
 )
 
-# files() fails configure when a path is missing. Java bindings are not built
-# by every consumer, so skip paths that are not in this checkout.
-fs = import('fs')
-shared_java_binding_sources = []
-foreach rel : [
+shared_java_binding_sources = files(
   'bindings/java/java_string.h',
   'bindings/java/java_map.h',
   'bindings/java/java_network_callback.cpp',
@@ -88,8 +84,4 @@ foreach rel : [
   'bindings/java/java_user.h',
   'bindings/java/java_integer.h',
   'bindings/java/java_long.h',
-]
-  if fs.exists(rel)
-    shared_java_binding_sources += files(rel)
-  endif
-endforeach
+)
