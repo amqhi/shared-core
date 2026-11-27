@@ -800,7 +800,7 @@ void ItemManagerBase::move_item(const UUID& id, const UUID& parent_id)
         std::map<std::string, std::string> headers;
         headers["Content-Type"] = "application/json";
         headers["Authorization"] = "Bearer " + m_core.selected_user()->access_token;
-        nlohmann::json body;
+        nlohmann::json body = nlohmann::json::object();
         if (parent_id != special_folder::TRASH && parent_id != special_folder::HOME)
         {
             body["parent_id"] = parent_id.to_string();
