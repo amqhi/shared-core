@@ -15,6 +15,8 @@
 namespace fs = std::filesystem;
 using namespace event_code;
 
+CoreBase::~CoreBase() = default;
+
 CoreBase::CoreBase(std::string app_support_path, std::unique_ptr<INetworkProviderBase> network_provider,
                    std::unique_ptr<ISecureStorageProviderBase> secure_storage_provider,
                    std::unique_ptr<INotifierBase> notifier, std::unique_ptr<IPlatformUtilsBase> platform_utils) :

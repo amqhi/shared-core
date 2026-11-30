@@ -18,7 +18,7 @@ class INetworkProviderBase;
 class CoreBase
 {
 public:
-    virtual ~CoreBase() = default;
+    virtual ~CoreBase();
     explicit CoreBase(std::string app_support_path, std::unique_ptr<INetworkProviderBase> network_provider,
                       std::unique_ptr<ISecureStorageProviderBase> secure_storage_provider,
                       std::unique_ptr<INotifierBase> notifier, std::unique_ptr<IPlatformUtilsBase> platform_utils);
