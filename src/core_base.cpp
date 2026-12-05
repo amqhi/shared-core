@@ -41,6 +41,24 @@ User* CoreBase::selected_user()
     return nullptr;
 }
 
+std::vector<User> CoreBase::unselected_users()
+{
+    if (m_users.size() < 2)
+    {
+        return {};
+    }
+    std::vector<User> users;
+    users.reserve(m_users.size() - 1);
+    for (auto& u : m_users)
+    {
+        if (u.local_id != m_selected_user_id)
+        {
+            users.emplace_back(u);
+        }
+    }
+    return users;
+}
+
 void CoreBase::destroy() const
 {
     m_cached_state->save();

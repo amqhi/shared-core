@@ -57,6 +57,7 @@ public:
 
     [[nodiscard]] User* selected_user();
     [[nodiscard]] const std::vector<User>& users() { return m_users; }
+    [[nodiscard]] std::vector<User> unselected_users();
 
 protected:
     std::string m_app_support_path;
