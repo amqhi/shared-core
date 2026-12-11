@@ -14,57 +14,57 @@ set(SHARED_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/deps/sqlite/sqlite3.c
     ${CMAKE_CURRENT_LIST_DIR}/deps/sqlite/sqlite3.h
     ${CMAKE_CURRENT_LIST_DIR}/deps/json/json.hpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/core_base.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/core_base.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/item_manager_base.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/item_manager_base.h
     ${CMAKE_CURRENT_LIST_DIR}/src/cached_state_base.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/cached_state_base.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/settings_base.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/settings_base.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/map_utils.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/map_utils.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/vector_utils.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/vector_utils.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/sqlite_utils.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/sqlite_utils.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/json_utils.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/json_utils.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/notifier_base.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/network_provider_base.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/network_provider_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/common_api.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/common_api.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/core_base.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/core_base.h
     ${CMAKE_CURRENT_LIST_DIR}/src/database_provider_base.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/database_provider_base.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/secure_storage_provider_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/item_manager_base.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/item_manager_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/network_provider_base.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/network_provider_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/notifier_base.h
     ${CMAKE_CURRENT_LIST_DIR}/src/platform_utils_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/secure_storage_provider_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/settings_base.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/settings_base.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/auth_tokens.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/auth_tokens.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/file_metadata.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/file_metadata.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/folder_metadata.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/folder_metadata.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/item.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/item.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/item_attributes.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/item_attributes.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/sync_event.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/sync_event.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/user.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/user.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/uuid.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/models/uuid.h
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/date_time_utils.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/date_time_utils.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/json_utils.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/json_utils.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/map_utils.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/map_utils.h
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/mime_utils.h
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/name_generator.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/name_generator.h
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/network_error.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/network_error.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/platform.h
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/request_failure.cpp
     ${CMAKE_CURRENT_LIST_DIR}/src/utils/request_failure.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils/platform.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/user.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/user.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/item.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/item.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/auth_tokens.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/auth_tokens.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/item_attributes.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/item_attributes.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/common_api.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/common_api.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/sync_event.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/sync_event.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/file_metadata.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/file_metadata.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/folder_metadata.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/folder_metadata.h
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/uuid.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/src/models/uuid.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/sqlite_utils.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/sqlite_utils.h
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/vector_utils.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/src/utils/vector_utils.h
 )
 
 set(SHARED_JAVA_BINDING_INCLUDE_DIRS
@@ -72,15 +72,15 @@ set(SHARED_JAVA_BINDING_INCLUDE_DIRS
 )
 
 set(SHARED_JAVA_BINDING_SOURCES
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_string.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_integer.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_item.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_list.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_list.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_long.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_map.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_network_callback.cpp
     ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_network_callback.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_list.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_list.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_item.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_uuid.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_string.h
     ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_user.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_integer.h
-    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_long.h
+    ${CMAKE_CURRENT_LIST_DIR}/bindings/java/java_uuid.h
 )

@@ -10,37 +10,58 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <CompileAs>CompileAsC</CompileAs>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\core_base.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\item_manager_base.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\cached_state_base.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\settings_base.cpp">
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\common_api.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\map_utils.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\vector_utils.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\sqlite_utils.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\json_utils.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\network_provider_base.cpp">
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\core_base.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\database_provider_base.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\item_manager_base.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\network_provider_base.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\settings_base.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\auth_tokens.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\file_metadata.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\folder_metadata.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\item.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\item_attributes.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\sync_event.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\user.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\uuid.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\date_time_utils.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\json_utils.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\map_utils.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\name_generator.cpp">
@@ -52,79 +73,58 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\request_failure.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\user.cpp">
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\sqlite_utils.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\item.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\auth_tokens.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\item_attributes.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\common_api.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\sync_event.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\file_metadata.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\folder_metadata.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\models\uuid.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_network_callback.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\vector_utils.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_list.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_network_callback.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)deps\sqlite\sqlite3.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)deps\json\json.hpp" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\core_base.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\item_manager_base.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\cached_state_base.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\settings_base.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\map_utils.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\vector_utils.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\sqlite_utils.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\json_utils.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\notifier_base.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\network_provider_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\common_api.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\core_base.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\database_provider_base.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\secure_storage_provider_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\item_manager_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\network_provider_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\notifier_base.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\platform_utils_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\secure_storage_provider_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\settings_base.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\auth_tokens.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\file_metadata.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\folder_metadata.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\item.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\item_attributes.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\sync_event.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\user.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\uuid.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\date_time_utils.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\json_utils.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\map_utils.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\mime_utils.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\name_generator.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\network_error.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\request_failure.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\platform.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\user.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\item.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\auth_tokens.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\item_attributes.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\common_api.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\sync_event.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\file_metadata.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\folder_metadata.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\models\uuid.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_string.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\request_failure.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\sqlite_utils.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\vector_utils.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_integer.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_item.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_list.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_long.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
     <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_map.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
     <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_network_callback.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_list.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_item.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_uuid.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_string.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
     <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_user.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_integer.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_long.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_uuid.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
   </ItemGroup>
 </Project>

@@ -9,6 +9,16 @@ ROOT_DIR = pathlib.Path(__file__).parent.parent.resolve()
 
 def get_shared_definitions():
     """Return the shared sources and include paths."""
+    def _sources(base_dir: Path, extensions: tuple[str, ...] = (".cpp", ".h", ".hpp", ".c")) -> list[Path]:
+        """Collect matching source and header files in base_dir in sorted order."""
+        if not base_dir.exists():
+            return []
+        return sorted(
+            path
+            for path in base_dir.iterdir()
+            if path.is_file() and path.suffix in extensions
+        )
+
     return {
         "include_dirs": [
             ROOT_DIR / "src",
@@ -19,77 +29,18 @@ def get_shared_definitions():
             ROOT_DIR / "deps" / "json",
             ],
         "sources": [
-            ROOT_DIR / "deps" / "sqlite" / "sqlite3.c",
-            ROOT_DIR / "deps" / "sqlite" / "sqlite3.h",
-            ROOT_DIR / "deps" / "json" / "json.hpp",
-            ROOT_DIR / "src" / "core_base.cpp",
-            ROOT_DIR / "src" / "core_base.h",
-            ROOT_DIR / "src" / "item_manager_base.cpp",
-            ROOT_DIR / "src" / "item_manager_base.h",
-            ROOT_DIR / "src" / "cached_state_base.cpp",
-            ROOT_DIR / "src" / "cached_state_base.h",
-            ROOT_DIR / "src" / "settings_base.cpp",
-            ROOT_DIR / "src" / "settings_base.h",
-            ROOT_DIR / "src" / "utils" / "map_utils.cpp",
-            ROOT_DIR / "src" / "utils" / "map_utils.h",
-            ROOT_DIR / "src" / "utils" / "vector_utils.cpp",
-            ROOT_DIR / "src" / "utils" / "vector_utils.h",
-            ROOT_DIR / "src" / "utils" / "sqlite_utils.cpp",
-            ROOT_DIR / "src" / "utils" / "sqlite_utils.h",
-            ROOT_DIR / "src" / "utils" / "json_utils.cpp",
-            ROOT_DIR / "src" / "utils" / "json_utils.h",
-            ROOT_DIR / "src" / "notifier_base.h",
-            ROOT_DIR / "src" / "network_provider_base.cpp",
-            ROOT_DIR / "src" / "network_provider_base.h",
-            ROOT_DIR / "src" / "database_provider_base.cpp",
-            ROOT_DIR / "src" / "database_provider_base.h",
-            ROOT_DIR / "src" / "secure_storage_provider_base.h",
-            ROOT_DIR / "src" / "platform_utils_base.h",
-            ROOT_DIR / "src" / "utils" / "date_time_utils.cpp",
-            ROOT_DIR / "src" / "utils" / "date_time_utils.h",
-            ROOT_DIR / "src" / "utils" / "mime_utils.h",
-            ROOT_DIR / "src" / "utils" / "name_generator.cpp",
-            ROOT_DIR / "src" / "utils" / "name_generator.h",
-            ROOT_DIR / "src" / "utils" / "network_error.cpp",
-            ROOT_DIR / "src" / "utils" / "network_error.h",
-            ROOT_DIR / "src" / "utils" / "request_failure.cpp",
-            ROOT_DIR / "src" / "utils" / "request_failure.h",
-            ROOT_DIR / "src" / "utils" / "platform.h",
-            ROOT_DIR / "src" / "models" / "user.cpp",
-            ROOT_DIR / "src" / "models" / "user.h",
-            ROOT_DIR / "src" / "models" / "item.cpp",
-            ROOT_DIR / "src" / "models" / "item.h",
-            ROOT_DIR / "src" / "models" / "auth_tokens.cpp",
-            ROOT_DIR / "src" / "models" / "auth_tokens.h",
-            ROOT_DIR / "src" / "models" / "item_attributes.h",
-            ROOT_DIR / "src" / "models" / "item_attributes.cpp",
-            ROOT_DIR / "src" / "common_api.cpp",
-            ROOT_DIR / "src" / "common_api.h",
-            ROOT_DIR / "src" / "models" / "sync_event.cpp",
-            ROOT_DIR / "src" / "models" / "sync_event.h",
-            ROOT_DIR / "src" / "models" / "file_metadata.cpp",
-            ROOT_DIR / "src" / "models" / "file_metadata.h",
-            ROOT_DIR / "src" / "models" / "folder_metadata.cpp",
-            ROOT_DIR / "src" / "models" / "folder_metadata.h",
-            ROOT_DIR / "src" / "models" / "uuid.cpp",
-            ROOT_DIR / "src" / "models" / "uuid.h",
-            ],
+            *_sources(ROOT_DIR / "deps" / "sqlite"),
+            *_sources(ROOT_DIR / "deps" / "json"),
+            *_sources(ROOT_DIR / "src"),
+            *_sources(ROOT_DIR / "src" / "models"),
+            *_sources(ROOT_DIR / "src" / "utils"),
+        ],
         "java_include_dirs": [
             ROOT_DIR / "bindings" / "java",
             ],
         "java_sources": [
-            ROOT_DIR / "bindings" / "java" / "java_string.h",
-            ROOT_DIR / "bindings" / "java" / "java_map.h",
-            ROOT_DIR / "bindings" / "java" / "java_network_callback.cpp",
-            ROOT_DIR / "bindings" / "java" / "java_network_callback.h",
-            ROOT_DIR / "bindings" / "java" / "java_list.h",
-            ROOT_DIR / "bindings" / "java" / "java_list.cpp",
-            ROOT_DIR / "bindings" / "java" / "java_item.h",
-            ROOT_DIR / "bindings" / "java" / "java_uuid.h",
-            ROOT_DIR / "bindings" / "java" / "java_user.h",
-            ROOT_DIR / "bindings" / "java" / "java_integer.h",
-            ROOT_DIR / "bindings" / "java" / "java_long.h",
-            ]
+            *_sources(ROOT_DIR / "bindings" / "java"),
+        ]
     }
 
 def generate_cmake_file(defs):
