@@ -1,5 +1,7 @@
 #ifndef SHARED_VECTOR_UTILS_H
 #define SHARED_VECTOR_UTILS_H
+
+#include <algorithm>
 #include <vector>
 #include <unordered_set>
 

@@ -1,5 +1,9 @@
 #include "uuid.h"
 #include <random>
+#include <cstring>
+#include <compare>
+#include <random>
+#include <tuple>
 
 namespace amqhi {
 

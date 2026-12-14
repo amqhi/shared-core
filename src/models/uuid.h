@@ -5,6 +5,7 @@
 #include <array>
 #include <string_view>
 #include <string>
+#include <cstdint>
 
 namespace amqhi {
     struct UUID
