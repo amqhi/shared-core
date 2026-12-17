@@ -164,7 +164,7 @@ void CoreBase::handle_login(const std::string& email, const std::string& passwor
     body["password"] = password;
     body["device_name"] = m_platform_utils->get_device_name();
     body["device_os"] = platform::name();
-    body["app_type"] = "cloud";
+    body["app_type"] = app_type();
     m_network_provider->post(
         url,
         headers,

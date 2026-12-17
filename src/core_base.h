@@ -76,6 +76,8 @@ protected:
     char m_selected_user_id;
 
 private:
+    virtual std::string_view app_type() = 0;
+
     // virtual std::unique_ptr<CachedStateBase> create_cached_state() = 0;
     // virtual std::unique_ptr<SettingsBase> create_settings() = 0;
     // virtual std::unique_ptr<ItemManagerBase> create_item_manager() = 0;
