@@ -4,6 +4,7 @@
 #include <string>
 
 #include "core_base.h"
+#include "database_provider.h"
 #include "date_time_utils.h"
 #include "file_metadata.h"
 #include "folder_metadata.h"

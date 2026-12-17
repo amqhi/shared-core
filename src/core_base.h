@@ -4,24 +4,29 @@
 #include <string>
 #include <vector>
 
-#include "cached_state_base.h"
-#include "database_provider_base.h"
 #include "item_manager_base.h"
-#include "settings_base.h"
 #include "user.h"
 
-class IPlatformUtilsBase;
-class INotifierBase;
-class ISecureStorageProviderBase;
-class INetworkProviderBase;
+// These classes are defined in each app's core, not in this repository.
+// Their headers (located in each app's core repository) are included in core_base.cpp,
+// so that accessors can return the app-specific types directly instead of requiring
+// a cast every time a function not declared in the base class is called.
+class DatabaseProvider;
+class CachedState;
+class ItemManager;
+class Settings;
+class IPlatformUtils;
+class INotifier;
+class ISecureStorageProvider;
+class INetworkProvider;
 
 class CoreBase
 {
 public:
     virtual ~CoreBase();
-    explicit CoreBase(std::string app_support_path, std::unique_ptr<INetworkProviderBase> network_provider,
-                      std::unique_ptr<ISecureStorageProviderBase> secure_storage_provider,
-                      std::unique_ptr<INotifierBase> notifier, std::unique_ptr<IPlatformUtilsBase> platform_utils);
+    explicit CoreBase(std::string app_support_path, std::unique_ptr<INetworkProvider> network_provider,
+                      std::unique_ptr<ISecureStorageProvider> secure_storage_provider,
+                      std::unique_ptr<INotifier> notifier, std::unique_ptr<IPlatformUtils> platform_utils);
     virtual void initialize() = 0;
     [[nodiscard]] bool token_refresh_required();
     void destroy() const;
@@ -45,14 +50,14 @@ public:
     void handle_register(const std::string& email, const std::string& password, const std::string& name) const;
     void handle_logout();
 
-    [[nodiscard]] INetworkProviderBase& network_provider() const { return *m_network_provider; }
-    [[nodiscard]] ISecureStorageProviderBase& secure_storage_provider() const { return *m_secure_storage_provider; }
-    [[nodiscard]] INotifierBase& notifier() const { return *m_notifier; }
-    [[nodiscard]] IPlatformUtilsBase& platform_utils() const { return *m_platform_utils; }
-    [[nodiscard]] ItemManagerBase& item_manager() const { return *m_item_manager; }
-    [[nodiscard]] SettingsBase& settings() const { return *m_settings; }
-    [[nodiscard]] DatabaseProviderBase& database_provider() const { return *m_database_provider; }
-    [[nodiscard]] CachedStateBase& cached_state() const { return *m_cached_state; }
+    [[nodiscard]] INetworkProvider& network_provider() const { return *m_network_provider; }
+    [[nodiscard]] ISecureStorageProvider& secure_storage_provider() const { return *m_secure_storage_provider; }
+    [[nodiscard]] INotifier& notifier() const { return *m_notifier; }
+    [[nodiscard]] IPlatformUtils& platform_utils() const { return *m_platform_utils; }
+    [[nodiscard]] ItemManager& item_manager() const { return *m_item_manager; }
+    [[nodiscard]] Settings& settings() const { return *m_settings; }
+    [[nodiscard]] DatabaseProvider& database_provider() const { return *m_database_provider; }
+    [[nodiscard]] CachedState& cached_state() const { return *m_cached_state; }
     [[nodiscard]] const std::string& app_support_path() const { return m_app_support_path; }
 
     [[nodiscard]] User* selected_user();
@@ -61,14 +66,14 @@ public:
 
 protected:
     std::string m_app_support_path;
-    std::unique_ptr<INetworkProviderBase> m_network_provider;
-    std::unique_ptr<ISecureStorageProviderBase> m_secure_storage_provider;
-    std::unique_ptr<INotifierBase> m_notifier;
-    std::unique_ptr<IPlatformUtilsBase> m_platform_utils;
-    std::unique_ptr<ItemManagerBase> m_item_manager;
-    std::unique_ptr<SettingsBase> m_settings;
-    std::unique_ptr<CachedStateBase> m_cached_state;
-    std::unique_ptr<DatabaseProviderBase> m_database_provider;
+    std::unique_ptr<INetworkProvider> m_network_provider;
+    std::unique_ptr<ISecureStorageProvider> m_secure_storage_provider;
+    std::unique_ptr<INotifier> m_notifier;
+    std::unique_ptr<IPlatformUtils> m_platform_utils;
+    std::unique_ptr<ItemManager> m_item_manager;
+    std::unique_ptr<Settings> m_settings;
+    std::unique_ptr<CachedState> m_cached_state;
+    std::unique_ptr<DatabaseProvider> m_database_provider;
 
     std::vector<User> m_users;
 

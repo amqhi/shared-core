@@ -5,10 +5,12 @@
 #include "core_base.h"
 #include "json_utils.h"
 #include "network_error.h"
-#include "network_provider_base.h"
+#include "network_provider.h"
+#include "notifier.h"
 #include "uuid.h"
 #include "notifier_base.h"
-#include "secure_storage_provider_base.h"
+#include "secure_storage_provider.h"
+#include "settings.h"
 
 using namespace amqhi;
 using namespace event_code;

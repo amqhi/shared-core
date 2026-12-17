@@ -8,18 +8,27 @@
 #include "json_utils.h"
 #include "network_error.h"
 #include "auth_tokens.h"
-#include "network_provider_base.h"
-#include "platform_utils_base.h"
-#include "secure_storage_provider_base.h"
+
+// These headers belong to each app's core repository, not this one.
+// They are included here so that accessors in core_base.h can return the app-specific types,
+// avoiding a cast every time a function not declared in the base class is called.
+#include "cached_state.h"
+#include "database_provider.h"
+#include "item_manager.h"
+#include "network_provider.h"
+#include "notifier.h"
+#include "platform_utils.h"
+#include "secure_storage_provider.h"
+#include "settings.h"
 
 namespace fs = std::filesystem;
 using namespace event_code;
 
 CoreBase::~CoreBase() = default;
 
-CoreBase::CoreBase(std::string app_support_path, std::unique_ptr<INetworkProviderBase> network_provider,
-                   std::unique_ptr<ISecureStorageProviderBase> secure_storage_provider,
-                   std::unique_ptr<INotifierBase> notifier, std::unique_ptr<IPlatformUtilsBase> platform_utils) :
+CoreBase::CoreBase(std::string app_support_path, std::unique_ptr<INetworkProvider> network_provider,
+                   std::unique_ptr<ISecureStorageProvider> secure_storage_provider,
+                   std::unique_ptr<INotifier> notifier, std::unique_ptr<IPlatformUtils> platform_utils) :
     m_app_support_path(std::move(app_support_path)), m_network_provider(std::move(network_provider)),
     m_secure_storage_provider(std::move(secure_storage_provider)), m_notifier(std::move(notifier)),
     m_platform_utils(std::move(platform_utils))

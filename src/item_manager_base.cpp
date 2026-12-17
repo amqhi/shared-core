@@ -21,6 +21,13 @@
 #include "vector_utils.h"
 #include <fstream>
 
+#include "cached_state.h"
+#include "database_provider.h"
+#include "network_provider.h"
+#include "notifier.h"
+#include "platform_utils.h"
+#include "settings.h"
+
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 using Response = amqhi::HttpResponse;
