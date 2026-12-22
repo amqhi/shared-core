@@ -1,4 +1,4 @@
-# Shared Code for Each App Core
+# Shared Code for App Cores
 
 [English](README.md) | [한국어](docs/ko/README_KO.md)
 
@@ -6,9 +6,9 @@ This repository contains shared code used by the cores of [Amqhi Cloud](https://
 
 It provides shared declarations—such as methods, classes, and utilities—for each app core.
 
-## Development Guide
+## Usage
 
-This repository is consumed as a Git submodule by each core and app repository. You don't need to clone this repository on its own; clone the parent repository that contains it instead.
+This repository is consumed as a Git submodule by each core and app repository. You don't need to clone it separately; clone the parent repository that contains it instead.
 
 ## Contributing
 Please read the [Contributing Guidelines](CONTRIBUTING.md) before contributing.
