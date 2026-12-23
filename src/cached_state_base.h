@@ -23,6 +23,7 @@ public:
     virtual ~CachedStateBase() = default;
     explicit CachedStateBase(const std::string& app_support_path);
 
+    virtual void initialize();
     void save();
     void set_selected_user_id(char user_id) {
         m_selected_user_id = user_id;
@@ -51,6 +52,8 @@ public:
     CACHED_STATE_GETTER(char, trash_folder_sort_option);
 
 protected:
+    virtual void initialize(const nlohmann::json& data);
+
     const std::string& m_app_support_path;
     std::int64_t m_last_update_check;
     char m_selected_user_id = 0;
@@ -60,7 +63,6 @@ protected:
     char m_trash_folder_sort_option = sort_option::DEFAULT_OPTION;
     private:
     virtual void bind_data(nlohmann::json& data) = 0;
-    virtual void initialize(const nlohmann::json& data) = 0;
 };
 
 #endif //SHARED_CORE_CACHED_STATE_BASE_H

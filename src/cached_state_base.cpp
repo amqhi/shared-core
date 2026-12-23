@@ -11,14 +11,22 @@ using json = nlohmann::json;
 
 CachedStateBase::CachedStateBase(const std::string& app_support_path) : m_app_support_path(app_support_path)
 {
-    fs::path file_path = fs::path(app_support_path) / "state";
+}
+
+void CachedStateBase::initialize()
+{
+    fs::path file_path = fs::path(m_app_support_path) / "state";
 
     if (!std::filesystem::exists(file_path)) {
+        save();
         return;
     }
 
     std::ifstream file(file_path);
-    if (!file.is_open()) return;
+    if (!file.is_open())
+    {
+        save();
+    }
 
     std::stringstream buffer;
     buffer << file.rdbuf();
@@ -31,29 +39,7 @@ CachedStateBase::CachedStateBase(const std::string& app_support_path) : m_app_su
         return;
     }
 
-    if (auto it = data.find("selected_user_id"); it != data.end() && it->is_number_integer())
-    {
-        m_selected_user_id = it->get<char>();
-    }
-
-    m_last_update_check = json_utils::get_int<std::int64_t>(data, "last_update_check");
-
-    if (auto it = data.find("home_folder_view_mode"); it != data.end() && it->is_number_integer())
-    {
-        m_home_folder_view_mode = it->get<char>();
-    }
-    if (auto it = data.find("home_folder_sort_option"); it != data.end() && it->is_number_integer())
-    {
-        m_home_folder_sort_option = it->get<char>();
-    }
-    if (auto it = data.find("trash_folder_view_mode"); it != data.end() && it->is_number_integer())
-    {
-        m_trash_folder_view_mode = it->get<char>();
-    }
-    if (auto it = data.find("trash_folder_sort_option"); it != data.end() && it->is_number_integer())
-    {
-        m_trash_folder_sort_option = it->get<char>();
-    }
+    initialize(data);
 }
 
 void CachedStateBase::save()
@@ -83,4 +69,31 @@ void CachedStateBase::save()
         file << data.dump(4) << std::endl;
     }
     file.close();
+}
+
+void CachedStateBase::initialize(const nlohmann::json& data)
+{
+    if (auto it = data.find("selected_user_id"); it != data.end() && it->is_number_integer())
+    {
+        m_selected_user_id = it->get<char>();
+    }
+
+    m_last_update_check = json_utils::get_int<std::int64_t>(data, "last_update_check");
+
+    if (auto it = data.find("home_folder_view_mode"); it != data.end() && it->is_number_integer())
+    {
+        m_home_folder_view_mode = it->get<char>();
+    }
+    if (auto it = data.find("home_folder_sort_option"); it != data.end() && it->is_number_integer())
+    {
+        m_home_folder_sort_option = it->get<char>();
+    }
+    if (auto it = data.find("trash_folder_view_mode"); it != data.end() && it->is_number_integer())
+    {
+        m_trash_folder_view_mode = it->get<char>();
+    }
+    if (auto it = data.find("trash_folder_sort_option"); it != data.end() && it->is_number_integer())
+    {
+        m_trash_folder_sort_option = it->get<char>();
+    }
 }
