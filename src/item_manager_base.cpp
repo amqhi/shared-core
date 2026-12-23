@@ -371,7 +371,6 @@ void ItemManagerBase::sort_items(const UUID& parent_id)
 {
     if (m_id_lists.find(parent_id) != m_id_lists.end())
     {
-        auto& id_list = m_id_lists[parent_id];
         char sort_option;
         if (parent_id == special_folder::HOME)
         {
@@ -389,84 +388,43 @@ void ItemManagerBase::sort_items(const UUID& parent_id)
         switch (sort_option)
         {
         case sort_option::NAME_ASC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].name < m_items[b].name;
-                      });
+            sort_items_by_name_ascending(parent_id);
             break;
 
         case sort_option::NAME_DESC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].name > m_items[b].name;
-                      });
+            sort_items_by_name_descending(parent_id);
             break;
 
         case sort_option::CREATED_AT_ASC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].created_at < m_items[b].created_at;
-                      });
+            sort_items_by_created_at_ascending(parent_id);
             break;
 
         case sort_option::CREATED_AT_DESC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].created_at > m_items[b].created_at;
-                      });
+            sort_items_by_created_at_descending(parent_id);
             break;
 
         case sort_option::UPDATED_AT_ASC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].updated_at < m_items[b].updated_at;
-                      });
+            sort_items_by_updated_at_ascending(parent_id);
             break;
 
         case sort_option::UPDATED_AT_DESC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].updated_at > m_items[b].updated_at;
-                      });
+            sort_items_by_updated_at_descending(parent_id);
             break;
 
         case sort_option::SIZE_ASC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].updated_at < m_items[b].updated_at;
-                      });
+            sort_items_by_size_ascending(parent_id);
             break;
 
-        // TODO: sort items by size
         case sort_option::SIZE_DESC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].updated_at > m_items[b].updated_at;
-                      });
+            sort_items_by_size_descending(parent_id);
             break;
 
         case sort_option::TYPE_ASC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].type < m_items[b].type;
-                      });
+            sort_items_by_type_ascending(parent_id);
             break;
 
         case sort_option::TYPE_DESC:
-            std::sort(id_list.begin(), id_list.end(),
-                      [this](const UUID& a, const UUID& b)
-                      {
-                          return m_items[a].type > m_items[b].type;
-                      });
+            sort_items_by_type_descending(parent_id);
             break;
         default:
             break;
@@ -1562,6 +1520,98 @@ void ItemManagerBase::refresh_links(RefreshItemsContext* context)
 
 void ItemManagerBase::refresh_aliases(RefreshItemsContext* context)
 {
+}
+
+void ItemManagerBase::sort_items_by_name_ascending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].name < m_items[b].name;
+          });
+}
+
+void ItemManagerBase::sort_items_by_name_descending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].name > m_items[b].name;
+          });
+}
+
+void ItemManagerBase::sort_items_by_created_at_ascending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].created_at < m_items[b].created_at;
+          });
+}
+
+void ItemManagerBase::sort_items_by_created_at_descending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].created_at > m_items[b].created_at;
+          });
+}
+
+void ItemManagerBase::sort_items_by_updated_at_ascending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].updated_at < m_items[b].updated_at;
+          });
+}
+
+void ItemManagerBase::sort_items_by_updated_at_descending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].updated_at > m_items[b].updated_at;
+          });
+}
+
+// TODO: sort items by size
+void ItemManagerBase::sort_items_by_size_ascending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].updated_at < m_items[b].updated_at;
+          });
+}
+
+// TODO: sort items by size
+void ItemManagerBase::sort_items_by_size_descending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].updated_at > m_items[b].updated_at;
+          });
+}
+
+void ItemManagerBase::sort_items_by_type_ascending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].type < m_items[b].type;
+          });
+}
+
+void ItemManagerBase::sort_items_by_type_descending(UUID parent_id)
+{
+    std::sort(m_id_lists[parent_id].begin(), m_id_lists[parent_id].end(),
+          [this](const UUID& a, const UUID& b)
+          {
+              return m_items[a].type > m_items[b].type;
+          });
 }
 
 void ItemManagerBase::download_thumbnail(const UUID& id)

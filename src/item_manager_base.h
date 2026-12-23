@@ -95,6 +95,21 @@ protected:
     virtual void refresh_links(amqhi::RefreshItemsContext* context);
     virtual void refresh_aliases(amqhi::RefreshItemsContext* context);
 
+    virtual void sort_items_by_name_ascending(amqhi::UUID parent_id);
+    virtual void sort_items_by_name_descending(amqhi::UUID parent_id);
+
+    virtual void sort_items_by_created_at_ascending(amqhi::UUID parent_id);
+    virtual void sort_items_by_created_at_descending(amqhi::UUID parent_id);
+
+    virtual void sort_items_by_updated_at_ascending(amqhi::UUID parent_id);
+    virtual void sort_items_by_updated_at_descending(amqhi::UUID parent_id);
+
+    virtual void sort_items_by_size_ascending(amqhi::UUID parent_id);
+    virtual void sort_items_by_size_descending(amqhi::UUID parent_id);
+
+    virtual void sort_items_by_type_ascending(amqhi::UUID parent_id);
+    virtual void sort_items_by_type_descending(amqhi::UUID parent_id);
+
     // Prefix 'apply_' indicates mutating internal state (m_items, m_id_lists)
     void apply_create_item(const Item& item);
     void apply_update_item(const Item& item);
