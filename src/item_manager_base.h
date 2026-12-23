@@ -12,7 +12,7 @@
 #include "item_attributes.h"
 #include "network_provider_base.h"
 
-class CoreBase;
+class Core;
 class INetworkProvider;
 class INotifier;
 struct User;
@@ -30,7 +30,7 @@ class ItemManagerBase
 {
     public:
     virtual ~ItemManagerBase() = default;
-    explicit ItemManagerBase(CoreBase& core);
+    explicit ItemManagerBase(Core& core);
     const std::vector<amqhi::UUID>& id_list_by_id(const amqhi::UUID& parent_id);
     [[nodiscard]] const Item& item_by_id(const amqhi::UUID& id);
     [[nodiscard]] std::string item_offline_file_path_by_id(const amqhi::UUID& id);
@@ -73,7 +73,7 @@ class ItemManagerBase
     void fetch_file_download_url(const amqhi::UUID& id) const;
 
 protected:
-    CoreBase& m_core;
+    Core& m_core;
 
     std::unordered_map<amqhi::UUID, Item> m_items;
     std::unordered_map<amqhi::UUID, std::vector<amqhi::UUID>> m_id_lists;

@@ -21,6 +21,7 @@
 #include <fstream>
 
 #include "cached_state.h"
+#include "core.h"
 #include "database_provider.h"
 #include "network_provider.h"
 #include "notifier.h"
@@ -33,7 +34,7 @@ using Response = amqhi::HttpResponse;
 using namespace amqhi;
 using namespace event_code;
 
-ItemManagerBase::ItemManagerBase(CoreBase& core) : m_core(core)
+ItemManagerBase::ItemManagerBase(Core& core) : m_core(core)
 {
 }
 
