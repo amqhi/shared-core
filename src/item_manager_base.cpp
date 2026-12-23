@@ -468,6 +468,8 @@ void ItemManagerBase::sort_items(const UUID& parent_id)
                           return m_items[a].type > m_items[b].type;
                       });
             break;
+        default:
+            break;
         }
     }
 }
