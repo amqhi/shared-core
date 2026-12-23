@@ -20,13 +20,13 @@ namespace settings_defaults
     constexpr const char* const BACKEND_URL = "";
 }
 
-class CoreBase;
+class Core;
 
 class SettingsBase
 {
 public:
     virtual ~SettingsBase() = default;
-    explicit SettingsBase(CoreBase& core);
+    explicit SettingsBase(Core& core);
     SETTINGS_SETTER(const std::string&, instance_url)
     SETTINGS_GETTER(const std::string&, instance_url)
     SETTINGS_SETTER(char, android_navigation_bar_style)
@@ -36,7 +36,7 @@ public:
     void save();
 
 protected:
-    CoreBase& m_core;
+    Core& m_core;
     std::string m_instance_url;
     char m_android_navigation_bar_style;
 

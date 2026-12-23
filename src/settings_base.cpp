@@ -6,10 +6,12 @@
 #include "core_base.h"
 #include "json_utils.h"
 
+#include "core.h"
+
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 
-SettingsBase::SettingsBase(CoreBase& core) : m_core(core)
+SettingsBase::SettingsBase(Core& core) : m_core(core)
 {
 }
 
