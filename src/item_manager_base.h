@@ -101,6 +101,10 @@ protected:
     void apply_move_item(const amqhi::UUID& id, const amqhi::UUID& old_parent_id, const amqhi::UUID& parent_id);
     void apply_delete_item(const amqhi::UUID& id, const amqhi::UUID& parent_id);
 
+    // Temporary item UUID used when an item cannot be uploaded to the server
+    // or needs to be saved locally first.
+    [[nodiscard]] amqhi::UUID temporary_item_id() const;
+
 };
 
 

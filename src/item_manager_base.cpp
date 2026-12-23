@@ -1790,3 +1790,13 @@ void ItemManagerBase::apply_delete_item(const UUID& id, const UUID& parent_id)
         m_items.erase(id);
     }
 }
+
+UUID ItemManagerBase::temporary_item_id() const
+{
+    UUID id = UUID::random_uuid();
+    if (map_utils::contains_key(m_items, id))
+    {
+        return temporary_item_id();
+    }
+    return id;
+}
