@@ -6,13 +6,13 @@
 
 #include "sqlite3.h"
 
-class CoreBase;
+class Core;
 
 class DatabaseProviderBase
 {
 public:
     virtual ~DatabaseProviderBase() = default;
-    explicit DatabaseProviderBase(CoreBase& core) : m_core(core) {}
+    explicit DatabaseProviderBase(Core& core);
     void initialize_database();
     virtual int version() = 0;
     void close() const;
@@ -21,7 +21,7 @@ public:
         return m_database;
     }
 protected:
-    CoreBase& m_core;
+    Core& m_core;
     sqlite3* m_database = nullptr;
 
     virtual void migrate(int old_version) const = 0;

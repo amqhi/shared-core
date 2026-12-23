@@ -2,7 +2,12 @@
 #include "database_provider_base.h"
 #include "core_base.h"
 
+#include "core.h"
+
 namespace fs = std::filesystem;
+
+DatabaseProviderBase::DatabaseProviderBase(Core& core): m_core(core)
+{}
 
 void DatabaseProviderBase::initialize_database()
 {
