@@ -157,9 +157,13 @@ namespace item_column_index
 
 namespace item_status
 {
+    /// Synced. Available offline.
     constexpr char AVAILABLE_OFFLINE = 'a';
+    /// Synced. Available online only.
     constexpr char ONLINE_ONLY = 'o';
-    constexpr char PENDING_UPLOAD = 'p';
+    /// Waiting to be uploaded.
+    constexpr char LOCAL_ONLY = 'l';
+    /// Upload interrupted.
     constexpr char UPLOADING         = 'u';
 }
 
