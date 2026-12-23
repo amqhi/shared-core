@@ -777,7 +777,7 @@ void ItemManagerBase::update_item(const UUID& id, const ItemAttributes& item_att
                                         {
                                             if (response.status_code == 200)
                                             {
-                                                m_items[id].update(item_attributes);
+                                                m_items[id].update_attributes(item_attributes);
                                                 m_items[id].save(m_core.database_provider().database());
                                                 json data;
                                                 data["id"] = id.to_string();

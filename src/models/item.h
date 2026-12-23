@@ -98,7 +98,7 @@ struct Item {
 
     void save(sqlite3* db) const;
 
-    void update(const ItemAttributes& item_attributes);
+    void update_attributes(const ItemAttributes& item_attributes);
 
     void setup_icon_type(const FileMetadata& file_metadata);
     void setup_icon_type(const FolderMetadata& folder_metadata);

@@ -119,7 +119,7 @@ void Item::save(sqlite3* db) const
     sqlite3_finalize(stmt);
 }
 
-void Item::update(const ItemAttributes& item_attributes)
+void Item::update_attributes(const ItemAttributes& item_attributes)
 {
     name = item_attributes.name;
     parent_id = item_attributes.parent_id;
