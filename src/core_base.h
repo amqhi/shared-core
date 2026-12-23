@@ -20,6 +20,15 @@ class INotifier;
 class ISecureStorageProvider;
 class INetworkProvider;
 
+/**
+ * Provides the common foundation for application cores.
+ *
+ * The core owns application logic and state management. UI implementations
+ * interact with the core exclusively through its public interfaces and
+ * receive notifications of relevant events through the notifier.
+ *
+ * The core must not depend on any UI implementation or UI toolkit.
+ */
 class CoreBase
 {
 public:
