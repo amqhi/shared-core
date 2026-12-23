@@ -86,6 +86,15 @@ namespace event_code
     constexpr std::int16_t FILE_WRITE_FAILURE = 1905;
 }
 
+/**
+ * Provides an event notification interface for communicating core events
+ * to the UI layer.
+ *
+ * UI implementations use these notifications to update their presentation
+ * without depending on the core's internal implementation.
+ *
+ * Notifications must be dispatched on the UI thread.
+ */
 class INotifierBase
 {
 public:
