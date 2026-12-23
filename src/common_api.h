@@ -8,7 +8,7 @@
 
 struct ItemAttributes;
 struct FileMetadata;
-class CoreBase;
+class Core;
 namespace amqhi { struct UUID; }
 struct SyncEvent;
 using OnResponse = std::function<void(const amqhi::HttpResponse& response)>;
@@ -17,43 +17,43 @@ using OnFailure = std::function<void(std::int16_t error_code, const std::string&
 namespace api
 {
     void request_with_auto_refresh(
-        CoreBase& core,
+        Core& core,
         const std::function<void()>& execute_request
     );
 
     namespace auth
     {
         void refresh(
-            CoreBase& core,
+            Core& core,
             const std::function<void()>& on_success);
     }
 
     namespace sync
     {
         void get_sync_events_raw(
-            CoreBase& core,
+            Core& core,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void get_sync_events(
-            CoreBase& core,
+            Core& core,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void acknowledge_events_raw(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& item_ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void acknowledge_events(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& item_ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void acknowledge_events_all_raw(
-            CoreBase& core,
+            Core& core,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void acknowledge_events_all(
-            CoreBase& core,
+            Core& core,
             const OnResponse& on_response,
             const OnFailure& on_failure);
     }
@@ -61,94 +61,94 @@ namespace api
     namespace items
     {
         void get_item_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void get_item(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void get_thumbnail_download_url_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void get_thumbnail_download_url(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure);
 
         void get_thumbnail_download_url(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response);
 
         void move_items_raw(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const std::string& parent_id,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void move_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const std::string& parent_id,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void move_items(
-              CoreBase& core,
+              Core& core,
               const std::vector<amqhi::UUID>& ids,
               const amqhi::UUID& parent_id,
               const OnResponse& on_response,
               const OnFailure& on_failure);
 
         void soft_delete_items_raw(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void soft_delete_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void soft_delete_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<amqhi::UUID>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
 
         void restore_items_raw(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void restore_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void restore_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<amqhi::UUID>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
 
         void delete_items_raw(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void delete_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
         void delete_items(
-            CoreBase& core,
+            Core& core,
             const std::vector<amqhi::UUID>& ids,
             const OnResponse& on_response,
             const OnFailure& on_failure);
@@ -156,54 +156,54 @@ namespace api
 
     namespace files
     {
-        void get_files_raw(CoreBase& core, const OnResponse& on_response,
+        void get_files_raw(Core& core, const OnResponse& on_response,
                            const OnFailure& on_failure);
-        void get_files(CoreBase& core, const OnResponse& on_response,
+        void get_files(Core& core, const OnResponse& on_response,
                        const OnFailure& on_failure);
         void get_file_metadata_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure
         );
         void get_file_metadata(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure
         );
         void get_file_metadata(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response
         );
         void get_file_metadata(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const std::function<void(FileMetadata& file_metadata)>& on_success
         );
         void get_download_url_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const std::function<void(const amqhi::HttpResponse& response)>& on_response,
             const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure
         );
         void get_download_url(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const std::function<void(const amqhi::HttpResponse& response)>& on_response,
             const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure
         );
 
         void create_file_raw(
-            CoreBase& core,
+            Core& core,
             const ItemAttributes& item_attributes,
             const std::string& mime_type,
             std::uint64_t size,
             const std::function<void(const amqhi::HttpResponse& response)>& on_response,
             const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure);
         void create_file(
-            CoreBase& core,
+            Core& core,
             const ItemAttributes& item_attributes,
             const std::string& mime_type,
             std::uint64_t size,
@@ -211,7 +211,7 @@ namespace api
             const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure);
 
         void complete_upload_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& item_id,
             const std::string& mime_type,
             const std::string& checksum,
@@ -220,7 +220,7 @@ namespace api
             const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure
         );
         void complete_upload(
-              CoreBase& core,
+              Core& core,
               const std::string& item_id,
               const std::string& mime_type,
               const std::string& checksum,
@@ -230,7 +230,7 @@ namespace api
               );
 
         void complete_multipart_upload_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& item_id,
             const std::string& mime_type,
             const std::string& checksum,
@@ -240,7 +240,7 @@ namespace api
             const std::function<void(const amqhi::HttpResponse& response)>& on_response, const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure
         );
         void complete_multipart_upload(
-            CoreBase& core,
+            Core& core,
             const std::string& item_id,
             const std::string& mime_type,
             const std::string& checksum,
@@ -254,17 +254,17 @@ namespace api
 
     namespace folders
     {
-        void get_folders_raw(CoreBase& core, const OnResponse& on_response,
+        void get_folders_raw(Core& core, const OnResponse& on_response,
                              const OnFailure& on_failure);
-        void get_folders(CoreBase& core, const OnResponse& on_response,
+        void get_folders(Core& core, const OnResponse& on_response,
                          const OnFailure& on_failure);
     }
 
     namespace notes
     {
-        void get_notes_raw(CoreBase& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
+        void get_notes_raw(Core& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
                     std::function<void(std::int16_t error_code, const std::string& data)> on_failure);
-        void get_notes(CoreBase& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
+        void get_notes(Core& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
                        std::function<void(std::int16_t error_code, const std::string& data)> on_failure);
     }
 }

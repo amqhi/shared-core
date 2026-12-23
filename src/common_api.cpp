@@ -12,10 +12,12 @@
 #include "secure_storage_provider.h"
 #include "settings.h"
 
+#include "core.h"
+
 using namespace amqhi;
 using namespace event_code;
 
-void api::request_with_auto_refresh(CoreBase& core, const std::function<void()>& execute_request)
+void api::request_with_auto_refresh(Core& core, const std::function<void()>& execute_request)
 {
     if (core.selected_user()->is_token_refresh_required())
     {
@@ -28,7 +30,7 @@ void api::request_with_auto_refresh(CoreBase& core, const std::function<void()>&
     execute_request();
 }
 
-void api::notes::get_notes_raw(CoreBase& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
+void api::notes::get_notes_raw(Core& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
                                std::function<void(std::int16_t error_code, const std::string& data)> on_failure)
 {
     std::string url = core.settings().instance_url() + "/notes";
@@ -39,7 +41,7 @@ void api::notes::get_notes_raw(CoreBase& core, std::function<void(const amqhi::H
                                 std::move(on_response), std::move(on_failure));
 }
 
-void api::notes::get_notes(CoreBase& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
+void api::notes::get_notes(Core& core, std::function<void(const amqhi::HttpResponse& response)> on_response,
                            std::function<void(std::int16_t error_code, const std::string& data)> on_failure)
 {
     request_with_auto_refresh(core, [&core, on_response = std::move(on_response), on_failure = std::move(on_failure)]()
@@ -48,7 +50,7 @@ void api::notes::get_notes(CoreBase& core, std::function<void(const amqhi::HttpR
     });
 }
 
-void api::sync::get_sync_events_raw(CoreBase& core, const OnResponse& on_response, const OnFailure& on_failure)
+void api::sync::get_sync_events_raw(Core& core, const OnResponse& on_response, const OnFailure& on_failure)
 {
         std::string url = core.settings().instance_url() + "/sync/events";
         std::map<std::string, std::string> headers;
@@ -58,7 +60,7 @@ void api::sync::get_sync_events_raw(CoreBase& core, const OnResponse& on_respons
                                   on_response, on_failure);
 }
 
-void api::sync::get_sync_events(CoreBase& core, const OnResponse& on_response, const OnFailure& on_failure)
+void api::sync::get_sync_events(Core& core, const OnResponse& on_response, const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, on_response, on_failure]()
     {
@@ -67,7 +69,7 @@ void api::sync::get_sync_events(CoreBase& core, const OnResponse& on_response, c
 }
 
 void api::sync::acknowledge_events_raw(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& item_ids,
             const OnResponse& on_response,
             const OnFailure& on_failure)
@@ -81,7 +83,7 @@ void api::sync::acknowledge_events_raw(
 }
 
 void api::sync::acknowledge_events(
-            CoreBase& core,
+            Core& core,
             const std::vector<std::string>& item_ids,
             const OnResponse& on_response,
             const OnFailure& on_failure)
@@ -92,7 +94,7 @@ void api::sync::acknowledge_events(
     });
 }
 
-void api::sync::acknowledge_events_all_raw(CoreBase& core, const OnResponse& on_response, const OnFailure& on_failure)
+void api::sync::acknowledge_events_all_raw(Core& core, const OnResponse& on_response, const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/sync/events/acknowledge/all";
     std::map<std::string, std::string> headers;
@@ -100,7 +102,7 @@ void api::sync::acknowledge_events_all_raw(CoreBase& core, const OnResponse& on_
     core.network_provider().post(url, headers,on_response, on_failure);
 }
 
-void api::sync::acknowledge_events_all(CoreBase& core, const OnResponse& on_response, const OnFailure& on_failure)
+void api::sync::acknowledge_events_all(Core& core, const OnResponse& on_response, const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, on_response, on_failure]()
     {
@@ -108,7 +110,7 @@ void api::sync::acknowledge_events_all(CoreBase& core, const OnResponse& on_resp
     });
 }
 
-void api::items::get_item_raw(CoreBase& core,
+void api::items::get_item_raw(Core& core,
                               const std::string& id, const OnResponse& on_response,
                               const OnFailure& on_failure)
 {
@@ -120,7 +122,7 @@ void api::items::get_item_raw(CoreBase& core,
                               on_response, on_failure);
 }
 
-void api::items::get_item(CoreBase& core,
+void api::items::get_item(Core& core,
             const std::string& id, const OnResponse& on_response,
                           const OnFailure& on_failure)
 {
@@ -131,7 +133,7 @@ void api::items::get_item(CoreBase& core,
 }
 
 void api::items::get_thumbnail_download_url_raw(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure)
@@ -145,7 +147,7 @@ void api::items::get_thumbnail_download_url_raw(
 }
 
 void api::items::get_thumbnail_download_url(
-            CoreBase& core,
+            Core& core,
             const std::string& id,
             const OnResponse& on_response,
             const OnFailure& on_failure)
@@ -156,7 +158,7 @@ void api::items::get_thumbnail_download_url(
     });
 }
 
-void api::files::get_files_raw(CoreBase& core, const OnResponse& on_response,
+void api::files::get_files_raw(Core& core, const OnResponse& on_response,
                            const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/files";
@@ -167,7 +169,7 @@ void api::files::get_files_raw(CoreBase& core, const OnResponse& on_response,
                               on_response, on_failure);
 }
 
-void api::files::get_files(CoreBase& core, const OnResponse& on_response,
+void api::files::get_files(Core& core, const OnResponse& on_response,
                            const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, on_response, on_failure]()
@@ -176,7 +178,7 @@ void api::files::get_files(CoreBase& core, const OnResponse& on_response,
     });
 }
 
-void api::folders::get_folders_raw(CoreBase& core, const OnResponse& on_response,
+void api::folders::get_folders_raw(Core& core, const OnResponse& on_response,
                                const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/folders";
@@ -187,7 +189,7 @@ void api::folders::get_folders_raw(CoreBase& core, const OnResponse& on_response
                               on_response, on_failure);
 }
 
-void api::folders::get_folders(CoreBase& core, const OnResponse& on_response,
+void api::folders::get_folders(Core& core, const OnResponse& on_response,
                                const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, on_response, on_failure]()
@@ -196,7 +198,7 @@ void api::folders::get_folders(CoreBase& core, const OnResponse& on_response,
     });
 }
 
-void api::files::get_file_metadata_raw(CoreBase& core, const std::string& id, const OnResponse& on_response,
+void api::files::get_file_metadata_raw(Core& core, const std::string& id, const OnResponse& on_response,
                                    const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/files/" + id;
@@ -208,7 +210,7 @@ void api::files::get_file_metadata_raw(CoreBase& core, const std::string& id, co
                                 on_failure);
 }
 
-void api::files::get_file_metadata(CoreBase& core, const std::string& id, const OnResponse& on_response,
+void api::files::get_file_metadata(Core& core, const std::string& id, const OnResponse& on_response,
                                    const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, id, on_response, on_failure]()
@@ -217,7 +219,7 @@ void api::files::get_file_metadata(CoreBase& core, const std::string& id, const 
     });
 }
 
-void api::files::get_file_metadata(CoreBase& core, const std::string& id, const OnResponse& on_response)
+void api::files::get_file_metadata(Core& core, const std::string& id, const OnResponse& on_response)
 {
     get_file_metadata(core, id, on_response, [&core](std::int16_t error_code, const std::string& data)
     {
@@ -225,7 +227,7 @@ void api::files::get_file_metadata(CoreBase& core, const std::string& id, const 
     });
 }
 
-void api::files::get_file_metadata(CoreBase& core, const std::string& id,
+void api::files::get_file_metadata(Core& core, const std::string& id,
                                    const std::function<void(FileMetadata& file_metadata)>& on_success)
 {
     get_file_metadata(core, id, [on_success](const amqhi::HttpResponse& response)
@@ -246,7 +248,7 @@ void api::files::get_file_metadata(CoreBase& core, const std::string& id,
     });
 }
 
-void api::files::get_download_url_raw(CoreBase& core, const std::string& id,
+void api::files::get_download_url_raw(Core& core, const std::string& id,
                                   const std::function<void(const amqhi::HttpResponse& response)>& on_response,
                                   const std::function<void(std::int16_t error_code, const std::string& data)>&
                                   on_failure)
@@ -260,7 +262,7 @@ void api::files::get_download_url_raw(CoreBase& core, const std::string& id,
                                 on_failure);
 }
 
-void api::files::get_download_url(CoreBase& core, const std::string& id,
+void api::files::get_download_url(Core& core, const std::string& id,
                                   const std::function<void(const amqhi::HttpResponse& response)>& on_response,
                                   const std::function<void(std::int16_t error_code, const std::string& data)>&
                                   on_failure)
@@ -271,7 +273,7 @@ void api::files::get_download_url(CoreBase& core, const std::string& id,
     });
 }
 
-void api::files::create_file_raw(CoreBase& core, const ItemAttributes& item_attributes, const std::string& mime_type,
+void api::files::create_file_raw(Core& core, const ItemAttributes& item_attributes, const std::string& mime_type,
                                  std::uint64_t size,
                                  const std::function<void(const amqhi::HttpResponse& response)>& on_response,
                                  const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure)
@@ -291,7 +293,7 @@ void api::files::create_file_raw(CoreBase& core, const ItemAttributes& item_attr
                                             on_failure);
 }
 
-void api::files::create_file(CoreBase& core, const ItemAttributes& item_attributes, const std::string& mime_type,
+void api::files::create_file(Core& core, const ItemAttributes& item_attributes, const std::string& mime_type,
                              std::uint64_t size,
                              const std::function<void(const amqhi::HttpResponse& response)>& on_response,
                              const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure)
@@ -302,7 +304,7 @@ void api::files::create_file(CoreBase& core, const ItemAttributes& item_attribut
     });
 }
 
-void api::files::complete_upload_raw(CoreBase& core, const std::string& item_id,
+void api::files::complete_upload_raw(Core& core, const std::string& item_id,
                                      const std::string& mime_type, const std::string& checksum, std::uint64_t size,
                                      const std::function<void(const amqhi::HttpResponse& response)>& on_response,
                                      const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure)
@@ -320,7 +322,7 @@ void api::files::complete_upload_raw(CoreBase& core, const std::string& item_id,
                                         body,on_response, on_failure);
 }
 
-void api::files::complete_upload(CoreBase& core, const std::string& item_id, const std::string& mime_type,
+void api::files::complete_upload(Core& core, const std::string& item_id, const std::string& mime_type,
     const std::string& checksum, std::uint64_t size,
     const std::function<void(const amqhi::HttpResponse& response)>& on_response,
     const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure)
@@ -331,7 +333,7 @@ void api::files::complete_upload(CoreBase& core, const std::string& item_id, con
     });
 }
 
-void api::files::complete_multipart_upload_raw(CoreBase& core, const std::string& item_id, const std::string& mime_type,
+void api::files::complete_multipart_upload_raw(Core& core, const std::string& item_id, const std::string& mime_type,
                                                const std::string& checksum, std::uint64_t size, const nlohmann::json& parts,
                                                const std::string& upload_id,
                                                const std::function<void(const amqhi::HttpResponse& response)>& on_response, const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure)
@@ -351,7 +353,7 @@ void api::files::complete_multipart_upload_raw(CoreBase& core, const std::string
                                         body, on_response, on_failure);
 }
 
-void api::files::complete_multipart_upload(CoreBase& core, const std::string& item_id, const std::string& mime_type,
+void api::files::complete_multipart_upload(Core& core, const std::string& item_id, const std::string& mime_type,
     const std::string& checksum, std::uint64_t size, const nlohmann::json& parts, const std::string& upload_id,
     const std::function<void(const amqhi::HttpResponse& response)>& on_response,
     const std::function<void(std::int16_t error_code, const std::string& data)>& on_failure)
@@ -362,7 +364,7 @@ void api::files::complete_multipart_upload(CoreBase& core, const std::string& it
     });
 }
 
-void api::items::get_thumbnail_download_url(CoreBase& core, const std::string& id, const OnResponse& on_response)
+void api::items::get_thumbnail_download_url(Core& core, const std::string& id, const OnResponse& on_response)
 {
     get_thumbnail_download_url(core, id, on_response, [](std::int16_t error_code, const std::string& data)
     {
@@ -370,7 +372,7 @@ void api::items::get_thumbnail_download_url(CoreBase& core, const std::string& i
     });
 }
 
-void api::items::move_items_raw(CoreBase& core, const std::vector<std::string>& ids, const std::string& parent_id, const OnResponse& on_response,
+void api::items::move_items_raw(Core& core, const std::vector<std::string>& ids, const std::string& parent_id, const OnResponse& on_response,
     const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/items/move";
@@ -387,7 +389,7 @@ void api::items::move_items_raw(CoreBase& core, const std::vector<std::string>& 
 
 }
 
-void api::items::move_items(CoreBase& core, const std::vector<std::string>& ids, const std::string& parent_id, const OnResponse& on_response,
+void api::items::move_items(Core& core, const std::vector<std::string>& ids, const std::string& parent_id, const OnResponse& on_response,
                             const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, ids, parent_id, on_response, on_failure]()
@@ -396,7 +398,7 @@ void api::items::move_items(CoreBase& core, const std::vector<std::string>& ids,
     });
 }
 
-void api::items::move_items(CoreBase& core, const std::vector<UUID>& ids, const UUID& parent_id,
+void api::items::move_items(Core& core, const std::vector<UUID>& ids, const UUID& parent_id,
     const OnResponse& on_response, const OnFailure& on_failure)
 {
     std::vector<std::string> string_ids{};
@@ -408,7 +410,7 @@ void api::items::move_items(CoreBase& core, const std::vector<UUID>& ids, const 
     move_items(core, string_ids, parent_id.to_string(), on_response, on_failure);
 }
 
-void api::items::soft_delete_items_raw(CoreBase& core, const std::vector<std::string>& ids, const OnResponse& on_response,
+void api::items::soft_delete_items_raw(Core& core, const std::vector<std::string>& ids, const OnResponse& on_response,
                                        const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/items/trash";
@@ -423,7 +425,7 @@ void api::items::soft_delete_items_raw(CoreBase& core, const std::vector<std::st
                                 on_failure);
 }
 
-void api::items::soft_delete_items(CoreBase& core, const std::vector<std::string>& ids, const OnResponse& on_response,
+void api::items::soft_delete_items(Core& core, const std::vector<std::string>& ids, const OnResponse& on_response,
                                    const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, ids, on_response, on_failure]()
@@ -432,7 +434,7 @@ void api::items::soft_delete_items(CoreBase& core, const std::vector<std::string
     });
 }
 
-void api::items::soft_delete_items(CoreBase& core, const std::vector<UUID>& ids, const OnResponse& on_response,
+void api::items::soft_delete_items(Core& core, const std::vector<UUID>& ids, const OnResponse& on_response,
                                    const OnFailure& on_failure)
 {
     std::vector<std::string> string_ids{};
@@ -443,7 +445,7 @@ void api::items::soft_delete_items(CoreBase& core, const std::vector<UUID>& ids,
     soft_delete_items(core, string_ids, on_response, on_failure);
 }
 
-void api::items::restore_items_raw(CoreBase& core, const std::vector<std::string>& ids, const OnResponse& on_response,
+void api::items::restore_items_raw(Core& core, const std::vector<std::string>& ids, const OnResponse& on_response,
                                    const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/items/restore";
@@ -458,7 +460,7 @@ void api::items::restore_items_raw(CoreBase& core, const std::vector<std::string
                                 on_failure);
 }
 
-void api::items::restore_items(CoreBase& core, const std::vector<std::string>& ids, const OnResponse& on_response,
+void api::items::restore_items(Core& core, const std::vector<std::string>& ids, const OnResponse& on_response,
                                const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, ids, on_response, on_failure]()
@@ -467,7 +469,7 @@ void api::items::restore_items(CoreBase& core, const std::vector<std::string>& i
     });
 }
 
-void api::items::restore_items(CoreBase& core, const std::vector<UUID>& ids, const OnResponse& on_response,
+void api::items::restore_items(Core& core, const std::vector<UUID>& ids, const OnResponse& on_response,
                                const OnFailure& on_failure)
 {
     std::vector<std::string> string_ids{};
@@ -478,7 +480,7 @@ void api::items::restore_items(CoreBase& core, const std::vector<UUID>& ids, con
     restore_items(core, string_ids, on_response, on_failure);
 }
 
-void api::items::delete_items_raw(CoreBase& core, const std::vector<std::string>& ids, const OnResponse& on_response,
+void api::items::delete_items_raw(Core& core, const std::vector<std::string>& ids, const OnResponse& on_response,
                                   const OnFailure& on_failure)
 {
     std::string url = core.settings().instance_url() + "/items/permanent-delete";
@@ -493,7 +495,7 @@ void api::items::delete_items_raw(CoreBase& core, const std::vector<std::string>
                                 on_failure);
 }
 
-void api::items::delete_items(CoreBase& core, const std::vector<std::string>& ids, const OnResponse& on_response,
+void api::items::delete_items(Core& core, const std::vector<std::string>& ids, const OnResponse& on_response,
                               const OnFailure& on_failure)
 {
     request_with_auto_refresh(core, [&core, ids, on_response, on_failure]()
@@ -502,7 +504,7 @@ void api::items::delete_items(CoreBase& core, const std::vector<std::string>& id
     });
 }
 
-void api::items::delete_items(CoreBase& core, const std::vector<UUID>& ids, const OnResponse& on_response,
+void api::items::delete_items(Core& core, const std::vector<UUID>& ids, const OnResponse& on_response,
                               const OnFailure& on_failure)
 {
     std::vector<std::string> string_ids{};
@@ -513,7 +515,7 @@ void api::items::delete_items(CoreBase& core, const std::vector<UUID>& ids, cons
     delete_items(core, string_ids, on_response, on_failure);
 }
 
-void api::auth::refresh(CoreBase& core, const std::function<void()>& on_success)
+void api::auth::refresh(Core& core, const std::function<void()>& on_success)
 {
     std::string url = core.settings().instance_url() + "/auth/refresh";
     std::map<std::string, std::string> headers;
