@@ -44,6 +44,17 @@ struct PutMultipartFileTask
     std::function<void(std::int16_t error_code, const std::string& data)> on_failure;
 };
 
+/**
+ * Provides a platform-independent network interface for the core.
+ *
+ * Network requests are executed through platform- or UI toolkit-specific
+ * APIs via this interface. Once a request completes, its callbacks are
+ * dispatched to the main thread, where the core is expected to run.
+ *
+ * This ensures that the core can process network responses and failures
+ * without depending on platform-specific networking APIs or thread
+ * management.
+ */
 class INetworkProviderBase
 {
 public:
