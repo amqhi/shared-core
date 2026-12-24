@@ -80,6 +80,27 @@ protected:
     std::unordered_map<amqhi::UUID, FileMetadata> m_file_metadata;
     std::unordered_map<amqhi::UUID, FolderMetadata> m_folder_metadata;
 
+    /// Apply the server-fetched file to the local cache and database. Called from sync().
+    virtual void apply_file_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched folder to the local cache and database. Called from sync().
+    virtual void apply_folder_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched theme to the local cache and database. Called from sync().
+    virtual void apply_theme_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched note to the local cache and database. Called from sync().
+    virtual void apply_note_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched song to the local cache and database. Called from sync().
+    virtual void apply_song_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched artist to the local cache and database. Called from sync().
+    virtual void apply_artist_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched album to the local cache and database. Called from sync().
+    virtual void apply_album_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched playlist to the local cache and database. Called from sync().
+    virtual void apply_playlist_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched link to the local cache and database. Called from sync().
+    virtual void apply_link_sync(Item& item, const nlohmann::basic_json<>& json_data);
+    /// Apply the server-fetched alias to the local cache and database. Called from sync().
+    virtual void apply_alias_sync(Item& item, const nlohmann::basic_json<>& json_data);
+
     virtual bool refresh_completed(amqhi::RefreshItemsContext* context);
 
     /// After metadata refresh finishes, download thumbnails and notify the UI of success or failure.

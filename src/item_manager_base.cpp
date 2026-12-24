@@ -189,7 +189,15 @@ void ItemManagerBase::sync()
                                                {
                                                    SyncEventType event_type = string_to_sync_event_type(
                                                        json_utils::get_string(event, "type"));
-                                                   std::int8_t item_type = item_type::parse(
+                                                   switch (event_type)
+                                                   {
+                                                       case SyncEventType::UPDATE_PROFILE:
+                                                       break;
+                                                       case SyncEventType::UPDATE_PREFERENCE:
+                                                       break;
+                                                       default:
+                                                           {
+                                                                        std::int8_t item_type = item_type::parse(
                                                        json_utils::get_string(event, "item_type"));
 
                                                    if (auto item_data_raw = event.find("item"); item_data_raw != event.
@@ -202,28 +210,27 @@ void ItemManagerBase::sync()
 
                                                        switch (item_type)
                                                        {
-                                                       // TODO: Implement remaining item types for item synchronization
                                                        case item_type::FILE:
-                                                           {
-                                                               auto file_metadata = file_metadata_from_json(item_data);
-                                                               cache_file_metadata(
-                                                                   m_core.database_provider().database(),
-                                                                   file_metadata);
-                                                               m_file_metadata[item_id] = file_metadata;
-                                                               item.setup_icon_type(file_metadata);
-                                                               break;
-                                                           }
+                                                           apply_file_sync(item, item_data);
+                                                           break;
                                                        case item_type::FOLDER:
-                                                           {
-                                                               auto folder_metadata = folder_metadata_from_json(
-                                                                   item_data);
-                                                               cache_folder_metadata(
-                                                                   m_core.database_provider().database(), item_id,
-                                                                   folder_metadata);
-                                                               m_folder_metadata[item_id] = folder_metadata;
-                                                               item.setup_icon_type(folder_metadata);
-                                                               break;
-                                                           }
+                                                           apply_folder_sync(item, item_data);
+                                                           break;
+                                                       case item_type::NOTE:
+                                                           apply_note_sync(item, item_data);
+                                                           break;
+                                                       case item_type::SONG:
+                                                           apply_song_sync(item, item_data);
+                                                           break;
+                                                       case item_type::ARTIST:
+                                                           apply_artist_sync(item, item_data);
+                                                           break;
+                                                       case item_type::ALBUM:
+                                                           apply_album_sync(item, item_data);
+                                                           break;
+                                                       case item_type::ALIAS:
+                                                           apply_alias_sync(item, item_data);
+                                                           break;
                                                        default:
                                                            break;
                                                        }
@@ -232,14 +239,15 @@ void ItemManagerBase::sync()
                                                        switch (event_type)
                                                        {
                                                        case SyncEventType::DELETE:
-                                                           delete_item(item.id);
-                                                           apply_delete_item(item.id, item.parent_id);
+                                                            delete_item(item_id);
+                                                            apply_delete_item(item_id, item.parent_id);
                                                            break;
                                                        default:
                                                            item.save(m_core.database_provider().database());
                                                            if (auto pair = m_items.find(item.id); pair != m_items.end())
                                                            // If the item is already exists
                                                            {
+                                                               // Move the offline file to its new path because the local file path is based on the item's name.
                                                                auto& existing_item = pair->second;
                                                                if (existing_item.status ==
                                                                    item_status::AVAILABLE_OFFLINE)
@@ -256,29 +264,33 @@ void ItemManagerBase::sync()
                                                                    }
                                                                }
 
+                                                               // Move the item ID to the correct parent ID when the item is moved, soft-deleted, or restored.
                                                                if (existing_item.parent_id != item.parent_id || item.
                                                                    deleted_at != existing_item.deleted_at)
-                                                               // Handle move or soft-delete or restore
                                                                {
                                                                    UUID old_parent_id = existing_item.parent_id;
+                                                                   // Update the item map first because sorting depends on its contents.
                                                                    m_items[item_id] = std::move(item);
-                                                                   apply_move_item(
-                                                                       item_id, old_parent_id,
-                                                                       m_items[item_id].parent_id);
+                                                                   apply_move_item(item_id, old_parent_id, m_items[item_id].parent_id);
                                                                }
                                                                else // Handle update
                                                                {
-                                                                   m_items[item_id] = std::move(item);
+                                                                   // Update the item map first because sorting depends on its contents.
+                                                                    m_items[item_id] = std::move(item);
                                                                    sort_items(m_items[item_id].parent_id);
                                                                }
                                                            }
                                                            else
                                                            {
-                                                               m_items[item.id] = item;
+                                                               // Update the item map first because sorting depends on its contents.
+                                                               m_items[item_id] = std::move(item);
                                                                apply_create_item(item.id, item.parent_id);
                                                            }
                                                            break;
                                                        }
+                                                   }
+                                                           }
+                                                       break;
                                                    }
                                                }
 
@@ -1158,6 +1170,56 @@ void ItemManagerBase::delete_items(const std::vector<UUID>& ids)
                                       sort_items(special_folder::TRASH);
                                       m_core.notifier().notify(ITEMS_DELETE_FAILURE);
                                   });
+}
+
+void ItemManagerBase::apply_file_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+    auto file_metadata = file_metadata_from_json(json_data);
+    cache_file_metadata(
+        m_core.database_provider().database(),
+        file_metadata);
+    m_file_metadata[item.id] = file_metadata;
+    item.setup_icon_type(file_metadata);
+}
+
+void ItemManagerBase::apply_folder_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+    auto folder_metadata = folder_metadata_from_json(json_data);
+    cache_folder_metadata(m_core.database_provider().database(), item.id, folder_metadata);
+    m_folder_metadata[item.id] = folder_metadata;
+    item.setup_icon_type(folder_metadata);
+}
+
+void ItemManagerBase::apply_theme_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_note_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_song_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_artist_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_album_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_playlist_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_link_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
+}
+
+void ItemManagerBase::apply_alias_sync(Item& item, const nlohmann::basic_json<>& json_data)
+{
 }
 
 bool ItemManagerBase::refresh_completed(RefreshItemsContext* context)
