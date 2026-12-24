@@ -11,7 +11,9 @@ enum class SyncEventType : std::uint8_t
     UPDATE = 2,
     MOVE = 3,
     SOFT_DELETE = 4,
-    DELETE = 5
+    DELETE = 5,
+    UPDATE_PROFILE = 6,
+    UPDATE_PREFERENCE = 7,
 };
 
 SyncEventType string_to_sync_event_type(std::string_view str);
