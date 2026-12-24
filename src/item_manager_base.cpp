@@ -274,7 +274,8 @@ void ItemManagerBase::sync()
                                                            }
                                                            else
                                                            {
-                                                               apply_create_item(item);
+                                                               m_items[item.id] = item;
+                                                               apply_create_item(item.id, item.parent_id);
                                                            }
                                                            break;
                                                        }
@@ -609,7 +610,8 @@ void ItemManagerBase::create_folder(const ItemAttributes& item_attributes)
                                                        folder_metadata_from_json(body);
                                                    item.setup_icon_type(folder_metadata);
                                                    item.save(m_core.database_provider().database());
-                                                   apply_create_item(item);
+                                                   m_items[item.id] = item;
+                                                   apply_create_item(item.id, item.parent_id);
                                                    json data;
                                                    data["id"] = item.id.to_string();
                                                    data["parent_id"] = item.parent_id.to_string();
@@ -1803,21 +1805,14 @@ void ItemManagerBase::fetch_file_download_url(const UUID& id) const
                                  });
 }
 
-void ItemManagerBase::apply_create_item(const Item& item)
+void ItemManagerBase::apply_create_item(UUID id, UUID parent_id)
 {
-    m_items[item.id] = item;
-    m_id_lists[item.parent_id].emplace_back(item.id);
-    sort_items(item.parent_id);
-}
-
-void ItemManagerBase::apply_update_item(const Item& item)
-{
-    m_items[item.id] = item;
+    m_id_lists[parent_id].emplace_back(id);
+    sort_items(parent_id);
 }
 
 void ItemManagerBase::apply_move_item(const UUID& id, const UUID& old_parent_id, const UUID& parent_id)
 {
-    m_items[id].parent_id = parent_id;
     if (m_id_lists.find(old_parent_id) != m_id_lists.end())
     {
         auto& old_list = m_id_lists[old_parent_id];
@@ -1829,7 +1824,7 @@ void ItemManagerBase::apply_move_item(const UUID& id, const UUID& old_parent_id,
         auto& new_list = m_id_lists[parent_id];
         new_list.push_back(id);
     }
-    sort_items(m_items[id].parent_id);
+    sort_items(parent_id);
 }
 
 void ItemManagerBase::apply_delete_item(const UUID& id, const UUID& parent_id)

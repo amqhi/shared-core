@@ -111,10 +111,9 @@ protected:
     virtual void sort_items_by_type_descending(amqhi::UUID parent_id);
 
     // Prefix 'apply_' indicates mutating internal state (m_items, m_id_lists)
-    void apply_create_item(const Item& item);
-    void apply_update_item(const Item& item);
-    void apply_move_item(const amqhi::UUID& id, const amqhi::UUID& old_parent_id, const amqhi::UUID& parent_id);
-    void apply_delete_item(const amqhi::UUID& id, const amqhi::UUID& parent_id);
+    virtual void apply_create_item(amqhi::UUID id, amqhi::UUID parent_id);
+    virtual void apply_move_item(const amqhi::UUID& id, const amqhi::UUID& old_parent_id, const amqhi::UUID& parent_id);
+    virtual void apply_delete_item(const amqhi::UUID& id, const amqhi::UUID& parent_id);
 
     // Temporary item UUID used when an item cannot be uploaded to the server
     // or needs to be saved locally first.
