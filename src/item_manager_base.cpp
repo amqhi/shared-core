@@ -208,33 +208,6 @@ void ItemManagerBase::sync()
                                                        UUID item_id = item.id;
                                                        item_ids.emplace_back(item_id.to_string());
 
-                                                       switch (item_type)
-                                                       {
-                                                       case item_type::FILE:
-                                                           apply_file_sync(item, item_data);
-                                                           break;
-                                                       case item_type::FOLDER:
-                                                           apply_folder_sync(item, item_data);
-                                                           break;
-                                                       case item_type::NOTE:
-                                                           apply_note_sync(item, item_data);
-                                                           break;
-                                                       case item_type::SONG:
-                                                           apply_song_sync(item, item_data);
-                                                           break;
-                                                       case item_type::ARTIST:
-                                                           apply_artist_sync(item, item_data);
-                                                           break;
-                                                       case item_type::ALBUM:
-                                                           apply_album_sync(item, item_data);
-                                                           break;
-                                                       case item_type::ALIAS:
-                                                           apply_alias_sync(item, item_data);
-                                                           break;
-                                                       default:
-                                                           break;
-                                                       }
-
                                                        // TODO: Handle sync for app scope changes
                                                        switch (event_type)
                                                        {
@@ -244,6 +217,36 @@ void ItemManagerBase::sync()
                                                            break;
                                                        default:
                                                            item.save(m_core.database_provider().database());
+
+                                                           // Apply metadata sync after saving the item because the metadata
+                                                            // cannot be saved if the corresponding item does not exist.
+                                                           switch (item_type)
+                                                           {
+                                                           case item_type::FILE:
+                                                               apply_file_sync(item, item_data);
+                                                               break;
+                                                           case item_type::FOLDER:
+                                                               apply_folder_sync(item, item_data);
+                                                               break;
+                                                           case item_type::NOTE:
+                                                               apply_note_sync(item, item_data);
+                                                               break;
+                                                           case item_type::SONG:
+                                                               apply_song_sync(item, item_data);
+                                                               break;
+                                                           case item_type::ARTIST:
+                                                               apply_artist_sync(item, item_data);
+                                                               break;
+                                                           case item_type::ALBUM:
+                                                               apply_album_sync(item, item_data);
+                                                               break;
+                                                           case item_type::ALIAS:
+                                                               apply_alias_sync(item, item_data);
+                                                               break;
+                                                           default:
+                                                               break;
+                                                           }
+
                                                            if (auto pair = m_items.find(item.id); pair != m_items.end())
                                                            // If the item is already exists
                                                            {
