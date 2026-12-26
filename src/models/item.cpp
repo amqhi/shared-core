@@ -103,9 +103,23 @@ void Item::save(sqlite3* db) const
         return;
     }
 
-    const char* sql =
-        "INSERT OR REPLACE INTO items (id, type, created_at, updated_at, event_at, deleted_at, parent_id, name, comment, icon_type, encrypted, app_scope, status) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+    const char* sql = R"(
+        INSERT INTO items (id, type, created_at, updated_at, event_at, deleted_at, parent_id, name, comment, icon_type, encrypted, app_scope, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+          type = excluded.type,
+          created_at = excluded.created_at,
+          updated_at = excluded.updated_at,
+          event_at = excluded.event_at,
+          deleted_at = excluded.deleted_at,
+          parent_id = excluded.parent_id,
+          name = excluded.name,
+          comment = excluded.comment,
+          icon_type = excluded.icon_type,
+          encrypted = excluded.encrypted,
+          app_scope = excluded.app_scope,
+          status = excluded.status;
+        )";
 
     sqlite3_stmt* stmt = nullptr;
 
